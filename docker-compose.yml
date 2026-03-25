@@ -1,0 +1,42 @@
+services: # Define all services (containers) to run
+  calc-dart:
+    build: ./calc-dart # Path to Dockerfile directory
+    container_name: calc-dart # Fixed container name
+    stdin_open: true # Keep STDIN open for input (-i flag)
+    tty: true # Allocate pseudo-TTY (-t flag)
+    restart: "no" # Don't auto-restart after exit
+
+  calc-java:
+    build: ./calc-java
+    container_name: calc-java
+    stdin_open: true
+    tty: true
+    restart: "no"
+
+  calc-py:
+    build: ./calc-py
+    container_name: calc-py
+    stdin_open: true
+    tty: true
+    restart: "no"
+
+  game-java:
+    build: ./game-java
+    container_name: game-java
+    stdin_open: true
+    tty: true
+    restart: "no"
+
+  rpsgame-py:
+    build: ./rpsgame-py
+    container_name: rpsgame-py
+    stdin_open: true
+    tty: true
+    restart: "no"
+
+  site:
+    build: ./site
+    container_name: website
+    ports:
+      - "8080:80" # Map host port 8080 to container port 80
+    restart: unless-stopped # Restart unless manually stopped
